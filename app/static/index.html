@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LeakGuard AI</title>
+    <link rel="stylesheet" href="/static/styles.css?v=20260516-7" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">L</div>
+        <div>
+          <h1>LeakGuard AI</h1>
+          <p>외부 공유 전 보안 검수</p>
+        </div>
+      </div>
+      <div class="status" id="healthStatus">상태 확인 중</div>
+    </header>
+
+    <main class="chat-app" id="dropZone">
+      <div class="chat-stream" id="chatStream"></div>
+
+      <section class="composer">
+        <textarea
+          id="sourceText"
+          spellcheck="false"
+          placeholder="코드, 로그, 기술문서를 붙여넣거나 폴더를 이 화면에 드래그하세요."
+        ></textarea>
+        <div class="composer-actions">
+          <div class="left-actions">
+            <label class="tool-button">
+              <input id="fileInput" type="file" />
+              파일
+            </label>
+            <label class="tool-button">
+              <input id="folderInput" type="file" webkitdirectory directory multiple />
+              폴더
+            </label>
+            <select id="sampleSelect" class="sample-select" aria-label="예시 선택">
+              <option value="">예시</option>
+              <option value="secretCode">시크릿 코드</option>
+              <option value="opsLog">운영 로그</option>
+              <option value="techDoc">기술문서</option>
+              <option value="safeDoc">안전 문서</option>
+            </select>
+            <label class="toggle">
+              <input id="llmToggle" type="checkbox" />
+              Gemma
+            </label>
+          </div>
+          <button id="scanButton" type="button">검사 실행</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js?v=20260516-7" charset="utf-8"></script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "rules": [
+    {
+      "rule_id": "internal_domain",
+      "label": "Internal Domain",
+      "category": "infrastructure",
+      "severity": "medium",
+      "pattern": "\\b(?:dev|stg|stage|prod|vpn|intra|admin)[-.][A-Za-z0-9.-]*\\.(?:local|internal|corp|lan)\\b",
+      "mask_token": "[MASKED:INTERNAL_DOMAIN]",
+      "description": "Internal domain or host name."
+    },
+    {
+      "rule_id": "internal_path",
+      "label": "Internal Path",
+      "category": "infrastructure",
+      "severity": "low",
+      "pattern": "(?:[A-Za-z]:\\\\\\\\[^\\r\\n\\t]+|/home/[^\\r\\n\\t]+|/opt/[^\\r\\n\\t]+)",
+      "mask_token": "[MASKED:INTERNAL_PATH]",
+      "description": "Local server or developer machine path."
+    }
+  ],
+  "keyword_sets": [
+    {
+      "rule_id": "sensitive_project_keywords",
+      "label": "Sensitive Project Keyword",
+      "category": "business_secret",
+      "severity": "medium",
+      "keywords": ["NDA", "PoC", "pilot project", "confidential"],
+      "mask_token": "[MASKED:PROJECT_KEYWORD]",
+      "description": "Project keyword from local policy."
+    }
+  ]
+}

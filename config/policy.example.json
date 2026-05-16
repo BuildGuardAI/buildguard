@@ -1,0 +1,24 @@
+{
+  "rules": [
+    {
+      "rule_id": "internal_domain",
+      "label": "Internal Domain",
+      "category": "infrastructure",
+      "severity": "medium",
+      "pattern": "\\b(?:dev|stg|prod|vpn|intra)[-.][A-Za-z0-9.-]*\\.local\\b",
+      "mask_token": "[MASKED:INTERNAL_DOMAIN]",
+      "description": "Internal network domain or host name."
+    }
+  ],
+  "keyword_sets": [
+    {
+      "rule_id": "customer_names",
+      "label": "Configured Customer Name",
+      "category": "business_secret",
+      "severity": "medium",
+      "keywords": ["ExampleCustomer", "SampleDefenseProject"],
+      "mask_token": "[MASKED:CUSTOMER]",
+      "description": "Customer or project keyword from local policy."
+    }
+  ]
+}
